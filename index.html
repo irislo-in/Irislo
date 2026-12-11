@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IRISLO — A vision for tomorrow</title>
+<meta name="description" content="IRISLO est un projet français de DeepTech dédié aux lentilles connectées, à l'intelligence artificielle et aux technologies humaines.">
+<meta name="theme-color" content="#05070a">
+<meta property="og:title" content="IRISLO — A vision for tomorrow">
+<meta property="og:description" content="Projet français de DeepTech : lentilles connectées, intelligence artificielle, technologies humaines.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070a'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%238fb8ff' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='5' fill='white'/%3E%3C/svg%3E">
+
+<style>
+/* IRISLO — feuille de style unique */
+:root{
+  --bg:#05070a;
+  --bg2:#0a0f16;
+  --text:#eef3fa;
+  --muted:#8c98aa;
+  --blue:#6fe0d0;
+  --line:rgba(160,190,235,.16);
+  --font:"Sora","Helvetica Neue",system-ui,sans-serif;
+  --max:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:1px solid var(--blue);outline-offset:3px}
+
+/* Navigation */
+.nav{
+  position:fixed;
+  inset:0 0 auto;
+  z-index:10;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:32px;
+  padding:17px clamp(22px,5vw,64px);
+  min-height:82px;
+  background:transparent;
+  border-bottom:1px solid transparent;
+  transition:transform .45s cubic-bezier(.2,.7,.2,1),background .4s,border-color .4s,backdrop-filter .4s,padding .3s;
+}
+.nav.scrolled{
+  background:rgba(6,11,20,.5);
+  backdrop-filter:blur(18px) saturate(150%);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);
+  border-bottom-color:rgba(255,255,255,.1);
+  padding-block:11px;
+  min-height:68px;
+}
+.nav.on-light{--nt:#0b1424;--nm:#52607a;--ni:#fff}
+.nav.on-light.scrolled{
+  background:rgba(255,255,255,.62);
+  border-bottom-color:rgba(11,20,36,.08);
+}
+.nav.hide{transform:translateY(-110%)}
+
+/* Logo IRISLO */
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  min-width:190px;
+  color:var(--nt,#fff);
+  text-decoration:none;
+}
+.brand-mark{
+  width:37px;
+  height:37px;
+  flex:0 0 37px;
+  color:var(--nt,#fff);
+  filter:drop-shadow(0 0 10px rgba(60,207,188,.18));
+  transition:transform .45s ease;
+}
+.brand:hover .brand-mark{transform:rotate(12deg) scale(1.04)}
+.brand-name{
+  font-size:.91rem;
+  font-weight:600;
+  letter-spacing:.34em;
+  line-height:1;
+}
+
+/* Liens de navigation */
+.nav nav{
+  display:flex;
+  align-items:center;
+  gap:clamp(22px,3vw,42px);
+  margin-left:auto;
+}
+.nav nav a{
+  color:var(--nm,rgba(255,255,255,.68));
+  transition:color .3s;
+}
+.nav nav>a:not(.pill){
+  font-size:.75rem;
+  letter-spacing:.035em;
+  font-weight:400;
+  padding:10px 0;
+  position:relative;
+}
+.nav nav>a:not(.pill)::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:100%;
+  bottom:3px;
+  height:1px;
+  background:var(--nt,#fff);
+  transition:right .3s ease;
+}
+.nav nav>a:not(.pill):hover::after{right:0}
+.nav nav a:hover{color:var(--nt,#fff)}
+.nav nav .pill{
+  display:inline-flex;
+  align-items:center;
+  gap:15px;
+  padding:11px 17px;
+  border:1px solid rgba(255,255,255,.32);
+  border-radius:5px;
+  color:var(--nt,#fff);
+  background:rgba(255,255,255,.035);
+  font-size:.65rem;
+  font-weight:500;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  transition:background .3s,color .3s;
+}
+.nav nav .pill:hover{
+  background:var(--nt,#fff);
+  color:var(--ni,#060b14);
+}
+.nav-arrow{font-size:1rem;line-height:.8;transition:transform .25s ease}
+.nav nav .pill:hover .nav-arrow{transform:translate(2px,-2px)}
+.nav.on-light nav .pill{
+  border-color:rgba(11,20,36,.25);
+  background:rgba(11,20,36,.025);
+}
+.nav.on-light nav .pill:hover{background:var(--nt);color:var(--ni)}
+
+/* Menu mobile */
+.burger{
+  display:none;
+  background:none;
+  border:1px solid var(--nm,rgba(255,255,255,.68));
+  border-radius:5px;
+  width:36px;
+  height:36px;
+  cursor:pointer;
+}
+.burger span{
+  display:block;
+  width:22px;
+  height:1px;
+  background:var(--nt,#fff);
+  margin:6px auto;
+  transition:transform .3s;
+}
+
+/* Typographie */
+.eyebrow{
+  font-size:.68rem;
+  font-weight:500;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  color:var(--blue);
+  margin-bottom:22px;
+}
+h1,h2,h3{font-weight:300;line-height:1.1;letter-spacing:-.035em}
+h1{font-size:clamp(2.2rem,4.4vw,3.8rem);line-height:1.08;margin-bottom:28px}
+h2{font-size:clamp(1.8rem,3.4vw,2.8rem);margin-bottom:20px}
+.lead,.intro{color:var(--muted);font-size:1rem;max-width:560px}
+
+/* Hero */
+.hero{
+  position:relative;
+  isolation:isolate;
+  align-items:end;
+  min-height:max(100vh,780px);
+  max-width:var(--max);
+  margin:auto;
+  padding:130px clamp(20px,5vw,56px) 84px;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:40px;
+}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:11px 18px;
+  border-radius:4px;
+  border:1px solid rgba(255,255,255,.25);
+  background:transparent;
+  color:#fff;
+  font:500 .66rem var(--font);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  transition:background .3s,color .3s,border-color .3s;
+}
+.btn::after{content:"→";font-size:.9rem;transition:transform .3s}
+.btn:hover::after{transform:translateX(6px)}
+.btn:hover{background:rgba(255,255,255,.07);border-color:#fff}
+.btn.primary{background:#fff;color:#05070a;border-color:#fff}
+.btn.primary:hover{background:#dfe5ed;border-color:#dfe5ed}
+.signature{font-size:.7rem;letter-spacing:.3em;font-weight:400;text-transform:uppercase;color:var(--muted)}
+h1 .w{
+  display:inline-block;
+  opacity:0;
+  transform:translateY(40px);
+  filter:blur(10px);
+  animation:wordin 1s cubic-bezier(.2,.7,.2,1) forwards;
+}
+@keyframes wordin{to{opacity:1;transform:none;filter:none}}
+h1 .w:last-child{color:var(--blue)}
+
+/* Sections */
+.section{
+  padding:clamp(90px,12vw,170px) max(clamp(20px,5vw,56px),calc((100% - var(--max))/2));
+  border-top:1px solid var(--line);
+  background:var(--bg);
+  color:var(--text);
+}
+.vision{text-align:center}
+.vision .intro{margin:auto}
+.vision.light{background:linear-gradient(180deg,#fff,#f5f8fc)}
+.vision blockquote{color:#0b1424}
+blockquote{
+  font-weight:200;
+  font-size:clamp(1.5rem,3.2vw,2.6rem);
+  line-height:1.35;
+  text-shadow:0 0 60px rgba(110,160,255,.25);
+}
+.light{
+  --bg:#f5f8fc;
+  --bg2:#e9eff7;
+  --text:#0b1424;
+  --muted:#52607a;
+  --blue:#0c8a7e;
+  --line:rgba(11,20,36,.12);
+  border-top:0;
+}
+.light .btn{border-color:rgba(11,20,36,.28);color:#0b1424}
+.light .btn:hover{background:rgba(11,20,36,.05);border-color:#0b1424}
+.light .btn.primary{background:#0b1424;border-color:#0b1424;color:#fff}
+.light .btn.primary:hover{background:#17335c;border-color:#17335c}
+
+/* Liste des piliers */
+.pillars{list-style:none;margin-top:56px}
+.pillars li{
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+  padding:22px 0;
+  border-bottom:1px solid var(--line);
+  transition:padding-left .4s,border-color .4s;
+}
+.pillars li:hover{padding-left:16px;border-color:var(--blue)}
+.pillars b{font-weight:400;font-size:1.15rem}
+.pillars span{color:var(--muted)}
+
+/* Animation d'apparition */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* Simulation de l'interface dans la lentille */
+.hero-visual{
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  overflow:hidden;
+  background:#070d18;
+  font-family:var(--font);
+}
+.pov-photo{
+  position:absolute;
+  inset:0;
+  background:var(--pov-photo,none) center/cover;
+  filter:brightness(.6) saturate(.9);
+}
+.pov-scene{
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(ellipse 55% 42% at 62% 50%,rgba(255,176,96,.2),transparent 70%),
+    radial-gradient(ellipse 80% 60% at 30% 100%,rgba(60,207,188,.08),transparent 70%),
+    linear-gradient(180deg,#0a1322,#0b1a2a 60%,#0d171f);
+}
+.pov-road{position:absolute;inset:0;width:100%;height:100%;filter:blur(2.5px)}
+.bk{position:absolute;border-radius:50%;filter:blur(3px);animation:bk 16s ease-in-out infinite alternate}
+@keyframes bk{to{transform:translate(18px,-12px)}}
+.pov-scrim{
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(90deg,rgba(6,11,20,.9) 0%,rgba(6,11,20,.6) 36%,rgba(6,11,20,.05) 72%),
+    linear-gradient(0deg,rgba(6,11,20,.8),transparent 38%),
+    radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.55));
+}
+.pw{position:absolute;color:#fff}
+.glass{
+  background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05));
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:18px;
+  backdrop-filter:blur(22px) saturate(160%);
+  -webkit-backdrop-filter:blur(22px) saturate(160%);
+  box-shadow:0 24px 60px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.22);
+}
+small{display:block;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55);font-weight:400}
+.w-time{top:100px;left:50%;transform:translateX(-50%);text-align:center}
+.w-time b{display:block;font-size:2.1rem;font-weight:200;letter-spacing:.02em;line-height:1.1}
+.w-time span{font-size:.7rem;letter-spacing:.12em;text-transform:capitalize;color:rgba(255,255,255,.6)}
+.w-heart{left:clamp(20px,5vw,56px);top:104px;width:264px;padding:16px 18px}
+.hd{display:flex;align-items:center;gap:8px;font-size:.72rem;font-weight:400}
+.hd em{margin-left:auto;font-style:normal;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:#ff8a96}
+.hd em::before{content:"";display:inline-block;width:6px;height:6px;margin-right:6px;border-radius:50%;background:#ff6b7a;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.hrt{width:16px;height:16px;animation:beat .83s infinite}
+@keyframes beat{15%{transform:scale(1.25)}30%{transform:none}}
+.bpm{display:flex;align-items:baseline;gap:8px;margin:8px 0 2px}
+.bpm b{font-size:2.6rem;font-weight:200;line-height:1}
+.bpm span{font-size:.7rem;color:rgba(255,255,255,.6);letter-spacing:.14em}
+.ecg{height:48px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.ecg svg{width:560px;height:48px;animation:ecg .83s linear infinite}
+@keyframes ecg{to{transform:translateX(-80px)}}
+.stats{display:flex;justify-content:space-between;margin-top:10px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12)}
+.stats b{font-size:.95rem;font-weight:400}
+.w-map{right:clamp(20px,5vw,56px);top:104px;width:clamp(300px,28vw,400px);overflow:hidden}
+.mp-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px}
+.mp-head b{font-size:1.05rem;font-weight:400}
+.chip{font-size:.68rem;font-weight:500;padding:4px 9px;border-radius:6px;background:#1a56c4;color:#fff;letter-spacing:.08em}
+.mp-svg{display:block;width:100%}
+.mt{font:400 8.5px Sora,sans-serif;fill:#8794aa}
+.mc{font:600 11px Sora,sans-serif;fill:#fff;paint-order:stroke;stroke:#161e2b;stroke-width:3px}
+.rt{stroke-dasharray:1;animation:draw 12s ease-in-out infinite}
+@keyframes draw{0%{stroke-dashoffset:1}28%,100%{stroke-dashoffset:0}}
+.mp-foot{display:flex;justify-content:space-between;align-items:center;padding:12px 18px}
+.mp-foot b{font-size:1.15rem;font-weight:400;display:block}
+.mp-foot .r{text-align:right}
+.w-notifs{right:clamp(20px,5vw,56px);top:calc(104px + 400px);width:clamp(300px,28vw,400px);display:flex;flex-direction:column;gap:10px}
+.nt{display:flex;gap:12px;align-items:center;padding:11px 14px;border-radius:16px;opacity:0;animation:nt 13s ease-out infinite backwards}
+.nt .ni{width:36px;height:36px;flex:none}
+.nt small{text-transform:none;letter-spacing:.02em;font-size:.66rem}
+.nt p{font-size:.82rem;font-weight:400;line-height:1.35}
+@keyframes nt{0%{opacity:0;transform:translateX(26px)}4%,70%{opacity:1;transform:none}78%,100%{opacity:0;transform:translateY(-6px)}}
+.w-dock{right:clamp(20px,5vw,56px);bottom:62px;display:flex;gap:14px;padding:12px 14px;border-radius:22px}
+.dk{position:relative;width:50px;height:50px}
+.dk svg{width:100%;height:100%;border-radius:12px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.bd{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#ff3b30;font-size:.62rem;font-weight:500;line-height:18px;text-align:center}
+.pov-note{position:absolute;right:clamp(20px,5vw,56px);bottom:18px;max-width:420px;text-align:right;font-size:.58rem;line-height:1.5;color:rgba(255,255,255,.4)}
+
+/* Formulaire de contact */
+.contact.light{
+  padding-top:clamp(86px,10vw,140px);
+  padding-bottom:clamp(86px,10vw,140px);
+  background:linear-gradient(135deg,#f7f9fc 0%,#edf3f8 100%);
+}
+.contact-layout{
+  max-width:var(--max);
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);
+  gap:clamp(42px,7vw,100px);
+  align-items:start;
+}
+.contact-copy{padding-top:18px}
+.contact-copy h2{
+  max-width:520px;
+  font-size:clamp(2rem,3.8vw,3.25rem);
+  line-height:1.13;
+  letter-spacing:-.055em;
+  color:#0b1424;
+  margin-bottom:25px;
+}
+.contact-copy .intro{color:#5d6b80;line-height:1.85;max-width:460px}
+.contact-aside{
+  display:flex;
+  align-items:flex-start;
+  gap:15px;
+  margin:42px 0 46px;
+  padding:20px 0;
+  border-top:1px solid rgba(11,20,36,.12);
+  border-bottom:1px solid rgba(11,20,36,.12);
+  max-width:430px;
+}
+.contact-aside-mark{
+  width:34px;height:34px;
+  display:grid;place-items:center;
+  flex:0 0 34px;
+  border:1px solid rgba(12,138,126,.25);
+  border-radius:50%;
+  color:#0c8a7e;
+  font-size:1.1rem;
+}
+.contact-aside div{display:grid;gap:5px}
+.contact-aside strong{font-size:.84rem;font-weight:500;color:#142238}
+.contact-aside div span{font-size:.78rem;color:#66748a;line-height:1.7}
+.contact-email-label{font-size:.62rem;letter-spacing:.19em;font-weight:600;color:#7a8799;margin-bottom:8px}
+.contact-email{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  color:#0b1424;
+  font-size:1rem;
+  font-weight:500;
+  border-bottom:1px solid rgba(11,20,36,.25);
+  padding-bottom:6px;
+}
+.contact-email span{color:#0c8a7e}
+.contact-panel{
+  background:rgba(255,255,255,.82);
+  border:1px solid rgba(11,20,36,.09);
+  border-radius:12px;
+  padding:clamp(24px,4vw,44px);
+  box-shadow:0 24px 70px rgba(27,48,75,.08);
+}
+.form-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  margin-bottom:30px;
+  padding-bottom:22px;
+  border-bottom:1px solid rgba(11,20,36,.09);
+}
+.form-kicker{display:block;color:#0c8a7e;font-size:.61rem;font-weight:600;letter-spacing:.18em;margin-bottom:8px}
+.form-heading h3{font-size:1.55rem;font-weight:400;letter-spacing:-.04em;color:#0b1424}
+.form-required{display:flex;align-items:center;gap:8px;color:#7a8799;font-size:.62rem;white-space:nowrap}
+.form-required i{width:6px;height:6px;background:#0c8a7e;border-radius:50%}
+#contact-form{display:block;max-width:none;margin:0}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px}
+.field{
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+  color:#27364c;
+  font-size:.68rem;
+  font-weight:500;
+  letter-spacing:.025em;
+  text-transform:none;
+  min-width:0;
+}
+.field>span{display:flex;gap:5px;align-items:center;color:#27364c;font-size:.68rem;font-weight:500;letter-spacing:.025em;text-transform:none}
+.field b,.consent b{color:#0c8a7e;font-weight:600}
+.field small{margin-left:auto;color:#99a3b2;font-size:.55rem;letter-spacing:.1em;font-weight:500}
+.field input,.field select,.field textarea{
+  width:100%;
+  min-width:0;
+  background:#f8fafc;
+  border:1px solid #e1e7ef;
+  border-radius:6px;
+  padding:13px 14px;
+  color:#17263b;
+  font:400 .78rem var(--font);
+  letter-spacing:0;
+  text-transform:none;
+  outline:none;
+  transition:border-color .22s,box-shadow .22s,background .22s;
+}
+.field input::placeholder,.field textarea::placeholder{color:#a1aaba}
+.field select{
+  appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%237b899c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 13px center;
+  padding-right:38px;
+  cursor:pointer;
+}
+.field select:invalid{color:#a1aaba}
+.field textarea{min-height:132px;resize:vertical;line-height:1.65}
+.field input:focus,.field select:focus,.field textarea:focus{
+  background:#fff;
+  border-color:#0c8a7e;
+  box-shadow:0 0 0 3px rgba(12,138,126,.09);
+}
+.field-full{grid-column:1/-1}
+.consent{
+  display:flex;
+  flex-direction:row;
+  align-items:flex-start;
+  gap:10px;
+  margin:20px 0 23px;
+  color:#657287;
+  font-size:.66rem;
+  line-height:1.65;
+  letter-spacing:0;
+  text-transform:none;
+  cursor:pointer;
+}
+.consent input{
+  appearance:none;
+  flex:0 0 16px;
+  width:16px;height:16px;
+  margin:1px 0 0;
+  padding:0;
+  border:1px solid #bdc8d6;
+  border-radius:4px;
+  background:#fff;
+  cursor:pointer;
+}
+.consent input:checked{background:#0c8a7e;border-color:#0c8a7e;box-shadow:inset 0 0 0 3px #fff}
+.form-bottom{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding-top:20px;
+  border-top:1px solid rgba(11,20,36,.09);
+}
+.form-privacy{max-width:230px;color:#8a95a5;font-size:.59rem;line-height:1.65}
+.form-submit{
+  display:inline-flex;
+  align-items:center;
+  gap:22px;
+  padding:14px 18px;
+  border:1px solid #0b1424;
+  border-radius:5px;
+  background:#0b1424;
+  color:#fff;
+  font:500 .66rem var(--font);
+  letter-spacing:.04em;
+  cursor:pointer;
+  transition:background .25s,border-color .25s,transform .25s;
+}
+.form-submit:hover{background:#12304a;border-color:#12304a;transform:translateY(-2px)}
+.submit-arrow{font-size:1rem;color:#8fe6d9}
+.form-note{margin-top:16px;min-height:1.3em;color:#0c766d;font-size:.7rem;line-height:1.6}
+
+/* Footer */
+footer{
+  display:flex;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+  padding:36px clamp(20px,5vw,56px);
+  border-top:1px solid var(--line);
+  font-size:.8rem;
+  color:var(--muted);
+  position:relative;
+  z-index:1;
+}
+.footer-brand{display:inline-flex;align-items:center;gap:9px;color:var(--muted);font-weight:600;letter-spacing:.2em}
+.footer-brand-mark{color:var(--blue);font-size:1.3rem}
+
+/* Responsive */
+@media(max-width:1100px){.w-time{display:none}}
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;padding-top:110px;padding-bottom:56px}
+  .burger{display:block}
+  .nav{min-height:68px;padding:13px 20px}
+  .nav.scrolled{min-height:62px;padding-block:10px}
+  .brand{min-width:0;gap:9px}
+  .brand-mark{width:32px;height:32px;flex-basis:32px}
+  .brand-name{font-size:.82rem}
+  .nav nav{
+    position:fixed;
+    inset:68px 14px auto;
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+    padding:12px 22px 20px;
+    background:rgba(6,11,20,.97);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:0 0 10px 10px;
+    box-shadow:0 18px 38px rgba(0,0,0,.2);
+    transform:translateY(-130%);
+    visibility:hidden;
+    transition:transform .4s,visibility .4s;
+  }
+  .nav nav.open{transform:none;visibility:visible}
+  .nav.on-light nav{background:rgba(255,255,255,.97);border-color:rgba(11,20,36,.1)}
+  .nav nav>a:not(.pill){width:100%;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.09)}
+  .nav.on-light nav>a:not(.pill){border-bottom-color:rgba(11,20,36,.09)}
+  .nav nav .pill{align-self:flex-start;margin-top:16px}
+  .pov-scrim{background:linear-gradient(0deg,rgba(6,11,20,.95) 0%,rgba(6,11,20,.6) 55%,rgba(6,11,20,.1))}
+  .w-heart{top:84px;left:14px;transform:scale(.62);transform-origin:0 0}
+  .w-map{top:84px;right:14px;width:400px;transform:scale(.5);transform-origin:100% 0}
+  .w-notifs,.w-dock,.pov-note{display:none}
+  .contact-layout{grid-template-columns:1fr;gap:42px}
+  .contact-copy{padding-top:0}
+  .contact-aside{margin:28px 0}
+}
+@media(max-width:560px){
+  .contact-panel{padding:23px 18px;border-radius:9px}
+  .form-heading{align-items:flex-start;flex-direction:column;gap:10px;margin-bottom:24px}
+  .form-grid{grid-template-columns:1fr;gap:17px}
+  .field-full{grid-column:auto}
+  .form-bottom{align-items:stretch;flex-direction:column}
+  .form-privacy{max-width:none}
+  .form-submit{justify-content:space-between;width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+  .nt{opacity:1}
+  .rt{stroke-dashoffset:0}
+}
+</style>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"IRISLO","slogan":"A vision for tomorrow.","description":"Projet français de DeepTech spécialisé dans les lentilles connectées, l'intelligence artificielle et les technologies humaines."}
+</script>
+</head>
+<body>
+
+<header class="nav" id="top">
+  <a class="brand" href="#top" aria-label="IRISLO — Accueil">
+    <svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-label="Symbole IRISLO">
+      <defs>
+        <linearGradient id="iris-mark-gradient" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#9af4e8"/>
+          <stop offset="1" stop-color="#48a9ff"/>
+        </linearGradient>
+      </defs>
+      <circle cx="24" cy="24" r="20" fill="none" stroke="url(#iris-mark-gradient)" stroke-width="1.5" opacity=".8"/>
+      <circle cx="24" cy="24" r="12.5" fill="none" stroke="url(#iris-mark-gradient)" stroke-width="1.8"/>
+      <path d="M8 24c4.5-6.2 9.8-9.3 16-9.3S35.5 17.8 40 24c-4.5 6.2-9.8 9.3-16 9.3S12.5 30.2 8 24Z" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".9"/>
+      <circle cx="24" cy="24" r="4.2" fill="url(#iris-mark-gradient)"/>
+    </svg>
+    <span class="brand-name">IRISLO</span>
+  </a>
+
+  <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
+    <span></span><span></span>
+  </button>
+
+  <nav id="menu" aria-label="Navigation principale">
+    <a href="#vision">Notre vision</a>
+    <a href="#about">À propos</a>
+    <a href="#contact" class="pill">
+      <span>Nous contacter</span>
+      <span class="nav-arrow" aria-hidden="true">↗</span>
+    </a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" data-nav="dark">
+  <div class="hero-text">
+    <p class="eyebrow">DeepTech · France</p>
+    <h1>Repousser les limites de la vision.</h1>
+    <p class="lead">Nous imaginons une nouvelle génération de technologies humaines, où la vision, l'intelligence artificielle et le monde numérique se rencontrent.</p>
+    <div class="actions">
+      <a class="btn primary" href="#about">Découvrir IRISLO</a>
+      <a class="btn" href="#vision">Explorer notre vision</a>
+    </div>
+    <p class="signature">A vision for tomorrow.</p>
+  </div>
+
+  <div class="hero-visual" aria-hidden="true">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="g-ig" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stop-color="#feda75"/>
+          <stop offset=".3" stop-color="#fa7e1e"/>
+          <stop offset=".55" stop-color="#d62976"/>
+          <stop offset=".8" stop-color="#962fbf"/>
+          <stop offset="1" stop-color="#4f5bd5"/>
+        </linearGradient>
+        <symbol id="i-ig" viewBox="0 0 64 64">
+          <rect width="64" height="64" rx="15" fill="url(#g-ig)"/>
+          <rect x="17" y="17" width="30" height="30" rx="9" fill="none" stroke="#fff" stroke-width="3.6"/>
+          <circle cx="32" cy="32" r="7" fill="none" stroke="#fff" stroke-width="3.6"/>
+          <circle cx="41.5" cy="22.5" r="2.2" fill="#fff"/>
+        </symbol>
+        <symbol id="i-tt" viewBox="0 0 64 64">
+          <rect width="64" height="64" rx="15" fill="#000"/>
+          <path d="M41.5 14c.6 4.5 3.2 7.5 7.5 8v6.3c-2.8.1-5.4-.8-7.7-2.4v11.7c0 7.4-6 12.4-12.3 12.4-6.700 0-11.700-5-11.700-11.400 0-6.800 5.600-11.800 12.400-11.200v6.400c-3.100-.6-6 1.400-6 4.600 0 2.700 2.100 4.600 4.700 4.600 3 0 5.100-2.100 5.100-5.500V14z" fill="#25f4ee" transform="translate(-1.6 -1.2)"/>
+          <path d="M41.5 14c.6 4.5 3.2 7.5 7.5 8v6.3c-2.8.1-5.4-.8-7.7-2.4v11.7c0 7.4-6 12.4-12.3 12.4-6.700 0-11.700-5-11.700-11.400 0-6.800 5.600-11.800 12.400-11.200v6.400c-3.100-.6-6 1.400-6 4.600 0 2.700 2.100 4.600 4.700 4.600 3 0 5.100-2.100 5.100-5.500V14z" fill="#fe2c55" transform="translate(1.6 1.2)"/>
+          <path d="M41.5 14c.6 4.5 3.2 7.5 7.5 8v6.3c-2.8.1-5.4-.8-7.7-2.4v11.7c0 7.4-6 12.4-12.3 12.4-6.700 0-11.700-5-11.700-11.400 0-6.800 5.600-11.800 12.400-11.200v6.400c-3.100-.6-6 1.400-6 4.600 0 2.700 2.100 4.600 4.700 4.600 3 0 5.100-2.100 5.100-5.500V14z" fill="#fff"/>
+        </symbol>
+        <symbol id="i-sc" viewBox="0 0 64 64">
+          <rect width="64" height="64" rx="15" fill="#fffc00"/>
+          <path d="M32 13c-6.500 0-10 4.600-10 10.500v4.200c-1 .6-3.200.2-4.200 1.600.2 1.600 2.700 2.200 3.700 2.600-.6 2.300-3.800 4.800-6.500 5.300.1 1.700 3.800 1.500 4.800 2.600.4 1.600 1.100 2.600 3.200 2.100 2.100-.3 3.200 2.600 9 2.600s6.900-2.900 9-2.600c2.100.5 2.800-.5 3.200-2.100 1-1.100 4.700-.9 4.800-2.600-2.700-.5-5.900-3-6.500-5.300 1-.4 3.500-1 3.700-2.600-1-1.400-3.200-1-4.200-1.600v-4.200C42 17.600 38.500 13 32 13z" fill="#fff" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="i-wa" viewBox="0 0 64 64">
+          <rect width="64" height="64" rx="15" fill="#25d366"/>
+          <path d="M32 15a17 17 0 0 0-14.700 25.500L15 49l8.700-2.200A17 17 0 1 0 32 15z" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round"/>
+          <path d="M26 25c-1.200 1.200-1.200 3.300.8 6.300s5 5.600 8 6.700c2 .8 3.600-.5 4.100-1.600l-2.900-2-1.900 1.500c-2-.9-4.400-3.400-5.400-5.400l1.500-1.900-1.900-3.200z" fill="#fff"/>
+        </symbol>
+      </defs>
+    </svg>
+
+    <div class="pov-photo"></div>
+    <div class="pov-scene" id="pov-scene">
+      <svg class="pov-road" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="rd" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffb866" stop-opacity=".5"/>
+            <stop offset="1" stop-color="#8fd8e8" stop-opacity=".06"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 40L720 250V470L0 730Z" fill="#05080f" opacity=".75"/>
+        <path d="M1600 0L1240 230V470L1600 780Z" fill="#05080f" opacity=".75"/>
+        <path d="M0 150L700 280M0 260L700 320M0 370L700 360M0 480L700 400M1600 110L1260 270M1600 250L1260 330M1600 400L1260 380" stroke="#ffc880" stroke-width="6" stroke-dasharray="3 22" stroke-linecap="round" opacity=".5"/>
+        <path d="M980 470L-200 900M1020 470L1900 900M1000 470L1000 900" stroke="url(#rd)" stroke-width="3" fill="none"/>
+        <path d="M1000 480L1000 900" stroke="#fff" stroke-opacity=".25" stroke-width="5" stroke-dasharray="30 40"/>
+      </svg>
+    </div>
+    <div class="pov-scrim"></div>
+
+    <div class="pw w-time">
+      <b id="clk">14:32</b>
+      <span id="dte">vendredi 11 décembre</span>
+    </div>
+
+    <div class="pw w-heart glass">
+      <div class="hd">
+        <svg viewBox="0 0 24 24" class="hrt"><path d="M12 21s-8-5.200-8-11a4.600 4.600 0 0 1 8-3 4.600 4.600 0 0 1 8 3c0 5.800-8 11-8 11z" fill="#ff6b7a"/></svg>
+        <span>Rythme cardiaque</span>
+        <em>En direct</em>
+      </div>
+      <div class="bpm"><b id="bpm">72</b><span>BPM</span></div>
+      <div class="ecg">
+        <svg viewBox="0 0 240 48">
+          <path d="M0 24H18l4-4l4 4H34l3 3l5-22l5 28l4-9H58l4-3l6 3H80H98l4-4l4 4H114l3 3l5-22l5 28l4-9H138l4-3l6 3H160H178l4-4l4 4H194l3 3l5-22l5 28l4-9H218l4-3l6 3H240H258l4-4l4 4H274l3 3l5-22l5 28l4-9H298l4-3l6 3H320H338l4-4l4 4H354l3 3l5-22l5 28l4-9H378l4-3l6 3H400H418l4-4l4 4H434l3 3l5-22l5 28l4-9H458l4-3l6 3H480H498l4-4l4 4H514l3 3l5-22l5 28l4-9H538l4-3l6 3H560" fill="none" stroke="#ff6b7a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="stats">
+        <div><small>Tension</small><b>12/7</b></div>
+        <div><small>SpO₂</small><b>98 %</b></div>
+        <div><small>État</small><b>Repos</b></div>
+      </div>
+    </div>
+
+    <div class="pw w-map glass">
+      <div class="mp-head">
+        <div><small>Navigation</small><b>Paris → Lille</b></div>
+        <span class="chip">A1</span>
+      </div>
+      <svg viewBox="0 0 400 250" class="mp-svg">
+        <defs>
+          <pattern id="pg" width="22" height="22" patternUnits="userSpaceOnUse">
+            <path d="M22 0H0V22" fill="none" stroke="#1f2938" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="400" height="250" fill="#161e2b"/>
+        <rect width="400" height="250" fill="url(#pg)"/>
+        <ellipse cx="212.2" cy="161.1" rx="20" ry="13" fill="#1a2d2b"/>
+        <ellipse cx="186.5" cy="184.4" rx="14" ry="10" fill="#1a2d2b"/>
+        <ellipse cx="230.4" cy="168.5" rx="15" ry="10" fill="#1a2d2b"/>
+        <ellipse cx="260.8" cy="71.4" rx="16" ry="10" fill="#1a2d2b"/>
+        <ellipse cx="142.5" cy="194.9" rx="18" ry="12" fill="#1a2d2b"/>
+        <ellipse cx="169.6" cy="94.6" rx="13" ry="9" fill="#1a2d2b"/>
+        <polyline points="216.9,142.1 205.4,155.9 189.9,173.8 162.8,189.7 155.4,201.3" fill="none" stroke="#1b3a63" stroke-width="3.2" stroke-linejoin="round"/>
+        <polyline points="183.1,231.9 173.0,215.0 162.8,205.5 155.4,200.2 129.0,193.9 102.0,179.1" fill="none" stroke="#1b3a63" stroke-width="3.2" stroke-linejoin="round"/>
+        <polyline points="212.2,102.0 169.6,105.2 149.3,94.6 139.2,84.1" fill="none" stroke="#1b3a63" stroke-width="3.2" stroke-linejoin="round"/>
+        <polyline points="173.0,215.0 154.7,154.8 169.6,106.2" fill="none" stroke="#2c384c" stroke-width="1.6"/>
+        <polyline points="173.0,215.0 210.1,179.1 236.5,110.5" fill="none" stroke="#2c384c" stroke-width="1.6"/>
+        <polyline points="236.5,110.5 233.1,75.6 252.1,56.6" fill="none" stroke="#2c384c" stroke-width="1.6"/>
+        <polyline points="212.2,102.0 236.5,110.5" fill="none" stroke="#2c384c" stroke-width="1.6"/>
+        <polyline points="202.0,64.0 233.1,75.6" fill="none" stroke="#2c384c" stroke-width="1.6"/>
+        <polyline points="222.3,55.5 221.0,28.1 228.4,21.8" fill="none" stroke="#2c384c" stroke-width="1.6"/>
+        <polyline points="252.1,56.6 221.0,28.1" fill="none" stroke="#2c384c" stroke-width="1.6"/>
+        <polyline points="205.4,155.9 235.2,139.0" fill="none" stroke="#2c384c" stroke-width="1.6"/>
+        <polyline points="169.6,106.2 202.0,64.0" fill="none" stroke="#2c384c" stroke-width="1.6"/>
+        <polyline points="173.0,215.0 162.8,179.1 154.7,154.8 162.8,131.6 169.6,106.2 183.1,84.1 202.0,64.0 213.5,47.1 221.0,28.1" fill="none" stroke="#5a6780" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" opacity=".8"/>
+        <polyline class="rt" pathLength="1" points="173.0,215.0 183.1,202.3 188.5,179.1 199.3,144.2 202.7,126.3 212.2,102.0 206.8,84.1 202.0,64.0 211.5,50.3 221.0,28.1" fill="none" stroke="#14336f" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+        <polyline id="route" class="rt" pathLength="1" points="173.0,215.0 183.1,202.3 188.5,179.1 199.3,144.2 202.7,126.3 212.2,102.0 206.8,84.1 202.0,64.0 211.5,50.3 221.0,28.1" fill="none" stroke="#5b9bff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="154.7" cy="154.8" r="2" fill="#8794aa"/>
+        <text x="151.7" y="149.8" text-anchor="end" class="mt">Beauvais</text>
+        <circle cx="169.6" cy="106.2" r="2" fill="#8794aa"/>
+        <text x="164.6" y="103.2" text-anchor="end" class="mt">Amiens</text>
+        <circle cx="205.4" cy="155.9" r="2" fill="#8794aa"/>
+        <text x="211.4" y="158.9" text-anchor="start" class="mt">Compiègne</text>
+        <circle cx="236.5" cy="110.5" r="2" fill="#8794aa"/>
+        <text x="242.5" y="113.5" text-anchor="start" class="mt">Saint-Quentin</text>
+        <circle cx="202.0" cy="64.0" r="2" fill="#8794aa"/>
+        <text x="196.0" y="67.0" text-anchor="end" class="mt">Arras</text>
+        <circle cx="233.1" cy="75.6" r="2" fill="#8794aa"/>
+        <text x="239.1" y="78.6" text-anchor="start" class="mt">Cambrai</text>
+        <circle cx="222.3" cy="55.5" r="2" fill="#8794aa"/>
+        <text x="228.3" y="61.5" text-anchor="start" class="mt">Douai</text>
+        <circle cx="252.1" cy="56.6" r="2" fill="#8794aa"/>
+        <text x="258.1" y="59.6" text-anchor="start" class="mt">Valenciennes</text>
+        <circle cx="173.0" cy="215.0" r="7" fill="#fff" stroke="#5b9bff" stroke-width="3"/>
+        <text x="184.0" y="219.0" class="mc">Paris</text>
+        <path d="M221.0 28.1c-6-7-9-10-9-15a9 9 0 0 1 18 0c0 5-3 8-9 15z" fill="#ea4335"/>
+        <circle cx="221.0" cy="13.1" r="3.4" fill="#fff"/>
+        <text x="235.0" y="17.1" class="mc">Lille</text>
+        <circle r="6" fill="#5b9bff" stroke="#fff" stroke-width="2.5">
+          <animateMotion dur="14s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear">
+            <mpath href="#route"/>
+          </animateMotion>
+        </circle>
+      </svg>
+      <div class="mp-foot">
+        <div><b>2 h 15</b><small>225 km · via A1</small></div>
+        <div class="r"><small>Arrivée</small><b id="eta">16:47</b></div>
+      </div>
+    </div>
+
+    <div class="pw w-notifs">
+      <div class="nt glass" style="animation-delay:0s">
+        <svg class="ni" viewBox="0 0 64 64"><use href="#i-ig"/></svg>
+        <div><small>Instagram · maintenant</small><p>Camille a aimé votre publication.</p></div>
+      </div>
+      <div class="nt glass" style="animation-delay:2.2s">
+        <svg class="ni" viewBox="0 0 64 64"><use href="#i-sc"/></svg>
+        <div><small>Snapchat · maintenant</small><p>Nouveau Snap de Thomas.</p></div>
+      </div>
+      <div class="nt glass" style="animation-delay:4.4s">
+        <svg class="ni" viewBox="0 0 64 64"><use href="#i-tt"/></svg>
+        <div><small>TikTok · il y a 1 min</small><p>Une nouvelle vidéo est disponible.</p></div>
+      </div>
+    </div>
+
+    <div class="pw w-dock glass">
+      <div class="dk"><svg viewBox="0 0 64 64"><use href="#i-ig"/></svg><span class="bd">3</span></div>
+      <div class="dk"><svg viewBox="0 0 64 64"><use href="#i-tt"/></svg></div>
+      <div class="dk"><svg viewBox="0 0 64 64"><use href="#i-sc"/></svg><span class="bd">1</span></div>
+      <div class="dk"><svg viewBox="0 0 64 64"><use href="#i-wa"/></svg><span class="bd">2</span></div>
+    </div>
+    <p class="pov-note">Simulation d’interface — concept IRISLO en cours de recherche. Instagram, TikTok, Snapchat et WhatsApp sont des marques de leurs propriétaires respectifs, sans lien avec IRISLO.</p>
+  </div>
+</section>
+
+<section id="vision" class="section vision light" data-nav="light">
+  <p class="eyebrow">Notre vision</p>
+  <blockquote class="reveal">La technologie ne devrait pas seulement accompagner l'humain. Elle devrait lui permettre d'explorer de nouvelles possibilités.</blockquote>
+  <p class="intro reveal">Nous imaginons un futur où les technologies deviennent plus discrètes, plus naturelles, et s'intègrent à la vie quotidienne jusqu'à s'effacer derrière l'expérience.</p>
+</section>
+
+<section id="about" class="section" data-nav="dark">
+  <p class="eyebrow">À propos</p>
+  <h2>Un projet français de DeepTech.</h2>
+  <p class="intro">IRISLO explore de nouvelles frontières technologiques, à la croisée de la vision, de l'intelligence artificielle et de l'humain. Le projet est en phase de conception et de recherche.</p>
+  <ul class="pillars">
+    <li class="reveal"><b>Innovation</b><span>Imaginer ce qui n'existe pas encore.</span></li>
+    <li class="reveal"><b>Recherche &amp; développement</b><span>Explorer, tester, affiner.</span></li>
+    <li class="reveal"><b>Intelligence artificielle</b><span>Au service de la perception humaine.</span></li>
+    <li class="reveal"><b>Technologies humaines</b><span>Des outils pensés autour de la personne.</span></li>
+    <li class="reveal"><b>Ambition internationale</b><span>Une vision née en France, tournée vers le monde.</span></li>
+  </ul>
+</section>
+
+<section id="contact" class="section contact light" data-nav="light">
+  <div class="contact-layout">
+    <div class="contact-copy">
+      <p class="eyebrow">Entrons en contact</p>
+      <h2>Une idée, une question ou une ambition à partager&nbsp;?</h2>
+      <p class="intro">IRISLO est ouvert aux échanges avec les partenaires, investisseurs, ingénieurs, chercheurs et acteurs qui souhaitent contribuer à la réflexion.</p>
+      <div class="contact-aside">
+        <span class="contact-aside-mark" aria-hidden="true">✳</span>
+        <div>
+          <strong>Chaque conversation compte.</strong>
+          <span>Présentez-nous votre démarche, nous prendrons le temps de l'étudier.</span>
+        </div>
+      </div>
+      <p class="contact-email-label">CONTACT DIRECT</p>
+      <a class="contact-email" href="mailto:contact@irislo.com">contact@irislo.com <span aria-hidden="true">↗</span></a>
+    </div>
+
+    <div class="contact-panel">
+      <div class="form-heading">
+        <div>
+          <span class="form-kicker">FORMULAIRE DE CONTACT</span>
+          <h3>Écrivez-nous</h3>
+        </div>
+        <span class="form-required"><i></i> Champs obligatoires</span>
+      </div>
+
+      <form id="contact-form" novalidate>
+        <div class="form-grid">
+          <label class="field">
+            <span>Nom complet <b>*</b></span>
+            <input name="nom" type="text" placeholder="Votre nom et prénom" autocomplete="name" required>
+          </label>
+          <label class="field">
+            <span>Adresse e-mail <b>*</b></span>
+            <input name="email" type="email" placeholder="nom@entreprise.com" autocomplete="email" required>
+          </label>
+          <label class="field">
+            <span>Organisation <small>FACULTATIF</small></span>
+            <input name="organisation" type="text" placeholder="Entreprise ou organisation" autocomplete="organization">
+          </label>
+          <label class="field">
+            <span>Votre profil <b>*</b></span>
+            <select name="profil" required>
+              <option value="" disabled selected>Sélectionnez votre profil</option>
+              <option>Investisseur</option>
+              <option>Partenaire</option>
+              <option>Ingénieur</option>
+              <option>Chercheur</option>
+              <option>Média</option>
+              <option>Autre</option>
+            </select>
+          </label>
+          <label class="field field-full">
+            <span>Objet de votre message <b>*</b></span>
+            <select name="objet" required>
+              <option value="" disabled selected>Choisissez un sujet</option>
+              <option>Partenariat et collaboration</option>
+              <option>Investissement</option>
+              <option>Recherche et développement</option>
+              <option>Presse et communication</option>
+              <option>Demande d'information</option>
+              <option>Autre demande</option>
+            </select>
+          </label>
+          <label class="field field-full">
+            <span>Votre message <b>*</b></span>
+            <textarea name="message" rows="5" placeholder="Présentez-nous votre demande en quelques mots…" required></textarea>
+          </label>
+        </div>
+
+        <label class="consent">
+          <input type="checkbox" name="consentement" required>
+          <span>J'accepte que les informations transmises soient utilisées pour répondre à ma demande. <b>*</b></span>
+        </label>
+
+        <div class="form-bottom">
+          <p class="form-privacy">Les informations envoyées sont utilisées uniquement dans le cadre de votre prise de contact.</p>
+          <button class="form-submit" type="submit">
+            <span>Préparer mon message</span>
+            <span class="submit-arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <p class="form-note" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer data-nav="dark">
+  <span class="footer-brand"><span class="footer-brand-mark">◎</span> IRISLO</span>
+  <span>A vision for tomorrow.</span>
+  <span>© <span id="year">2026</span> IRISLO — Projet en développement</span>
+</footer>
+
+<script>
+// Adresse de contact
+const CONTACT_EMAIL = "contact@irislo.com";
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// Menu mobile
+const burger = document.querySelector(".burger");
+const menu = document.getElementById("menu");
+
+burger.addEventListener("click", () => {
+  const open = menu.classList.toggle("open");
+  burger.setAttribute("aria-expanded", open);
+});
+
+menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+  menu.classList.remove("open");
+  burger.setAttribute("aria-expanded", false);
+}));
+
+// Apparition au scroll
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add("in");
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: .15 });
+
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+// Formulaire : prépare un e-mail via le logiciel de messagerie du visiteur.
+// L'envoi final doit être confirmé dans son application de messagerie.
+const form = document.getElementById("contact-form");
+const note = form.querySelector(".form-note");
+
+form.addEventListener("submit", e => {
+  e.preventDefault();
+
+  if (!form.reportValidity()) {
+    note.textContent = "Vérifiez les champs obligatoires avant de continuer.";
+    return;
+  }
+
+  const d = new FormData(form);
+  const subject = encodeURIComponent(`[IRISLO] ${d.get("objet")}`);
+  const body = encodeURIComponent(
+    `Nom : ${d.get("nom")}\nE-mail : ${d.get("email")}\nOrganisation : ${d.get("organisation") || "Non renseignée"}\nProfil : ${d.get("profil")}\nObjet : ${d.get("objet")}\n\nMessage :\n${d.get("message")}\n\nConsentement : accepté`
+  );
+
+  note.textContent = "Votre application de messagerie va s'ouvrir. Vous devrez confirmer l'envoi depuis celle-ci.";
+  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+});
+
+// Titre : apparition mot par mot
+const h1 = document.querySelector("h1");
+h1.innerHTML = h1.textContent.trim().split(" ").map((w, i) =>
+  `<span class="w" style="animation-delay:${.15 + i * .12}s">${w}</span>`
+).join(" ");
+
+// Navigation intelligente : verre transparent, masquée en descendant,
+// réapparaît en remontant et adapte son contraste au fond.
+const navEl = document.querySelector(".nav");
+const zones = [...document.querySelectorAll("[data-nav]")];
+let lastY = scrollY;
+let queued = false;
+
+function updateNav() {
+  const y = scrollY;
+  const probe = navEl.offsetHeight / 2;
+
+  navEl.classList.toggle("scrolled", y > 24);
+
+  let theme = "dark";
+  for (const z of zones) {
+    const r = z.getBoundingClientRect();
+    if (r.top <= probe && r.bottom > probe) theme = z.dataset.nav;
+  }
+
+  navEl.classList.toggle("on-light", theme === "light");
+
+  const delta = y - lastY;
+
+  if (menu.classList.contains("open") || y < 120) {
+    navEl.classList.remove("hide");
+  } else if (Math.abs(delta) > 6) {
+    navEl.classList.toggle("hide", delta > 0);
+  }
+
+  if (Math.abs(delta) > 6) lastY = y;
+  queued = false;
+}
+
+addEventListener("scroll", () => {
+  if (!queued) {
+    queued = true;
+    requestAnimationFrame(updateNav);
+  }
+}, { passive: true });
+
+addEventListener("resize", updateNav);
+updateNav();
+
+// Interface POV : horloge, rythme cardiaque, arrivée estimée, bokeh
+const p2 = n => String(n).padStart(2, "0");
+const clk = document.getElementById("clk");
+const dte = document.getElementById("dte");
+const eta = document.getElementById("eta");
+const bpmEl = document.getElementById("bpm");
+
+function tickPov() {
+  const d = new Date();
+  const a = new Date(d.getTime() + 135 * 60000);
+
+  clk.textContent = p2(d.getHours()) + ":" + p2(d.getMinutes());
+  dte.textContent = d.toLocaleDateString("fr-FR", {
+    weekday: "long",
+    day: "numeric",
+    month: "long"
+  });
+  eta.textContent = p2(a.getHours()) + ":" + p2(a.getMinutes());
+}
+
+tickPov();
+setInterval(tickPov, 15000);
+
+let bpm = 72;
+setInterval(() => {
+  bpm = Math.max(67, Math.min(78, bpm + Math.round((Math.random() - .5) * 3)));
+  bpmEl.textContent = bpm;
+}, 2200);
+
+const scene = document.getElementById("pov-scene");
+const cols = ["255,190,110","255,170,90","111,224,208","160,200,255","255,255,255"];
+
+for (let i = 0; i < 26; i++) {
+  const b = document.createElement("i");
+  const sz = 30 + Math.random() * 120;
+  const c = cols[i % cols.length];
+
+  b.className = "bk";
+  b.style.cssText = `left:${Math.random() * 100}%;top:${25 + Math.random() * 60}%;width:${sz}px;height:${sz}px;background:radial-gradient(circle,rgba(${c},.32),rgba(${c},0) 70%);animation-delay:-${Math.random() * 16}s`;
+
+  scene.appendChild(b);
+}
+
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.querySelectorAll("animateMotion").forEach(e => e.remove());
+}
+</script>
+</body>
+</html>
